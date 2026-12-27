@@ -1,65 +1,70 @@
 # DocuMind — AI-Powered PDF Question Answering System
 
-DocuMind is an AI-powered document assistant that allows users to upload PDF documents and ask questions about their content. It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded documents and generate context-aware answers using Google Gemini.
+**DocuMind** is an AI-powered document assistant that allows users to upload PDF documents, ask questions about their contents, and receive context-aware answers grounded in the uploaded documents.
 
-## Features
+It uses **Retrieval-Augmented Generation (RAG)** with Google Gemini and Qdrant to retrieve relevant document passages and generate informative answers.
 
-- Upload and process PDF documents.
-- Extract text and split it into manageable chunks.
-- Generate vector embeddings using Google Gemini.
-- Store and retrieve document embeddings using Qdrant.
-- Retrieve relevant document passages using semantic search.
-- Rerank retrieved passages to improve relevance.
-- Generate answers grounded in the uploaded documents.
-- Manage uploaded documents, including listing and deletion.
-- Detect duplicate PDF uploads.
-- Display source documents and relevant text snippets.
-- Render formatted answers and mathematical equations.
+<details>
+<summary>Project links</summary>
 
-## Tech Stack
+- **Live Application:** https://documind-elg4.onrender.com/
+- **API Documentation:** https://documind-elg4.onrender.com/docs
+- **GitHub Repository:** https://github.com/parthagarwal8144/DocuMind
 
-**Backend**
-- Python
-- FastAPI
-- Uvicorn
+</details>
 
-**AI and RAG**
-- Google Gemini API
-- Gemini Embedding Model
-- Retrieval-Augmented Generation (RAG)
+## Key Features
 
-**Vector Database**
-- Qdrant
+- **PDF Upload:** Upload and process PDF documents.
+- **Text Extraction:** Extract text from PDF files using pypdf.
+- **Text Chunking:** Divide extracted content into smaller, manageable chunks.
+- **Semantic Embeddings:** Generate vector embeddings using Google Gemini.
+- **Vector Storage:** Store document embeddings and metadata in Qdrant.
+- **Semantic Search:** Retrieve relevant document passages based on user questions.
+- **AI Reranking:** Rerank retrieved passages to improve relevance.
+- **Context-Grounded Answers:** Generate answers using the retrieved document context.
+- **Source References:** Display source filenames, chunk numbers, and relevant text snippets.
+- **Document Management:** List and delete uploaded documents.
+- **Duplicate Detection:** Prevent identical PDF files from being uploaded more than once.
+- **Mathematical Rendering:** Display formatted mathematical expressions in answers.
 
-**PDF Processing**
-- pypdf
+## Technology Stack
 
-**Frontend**
-- HTML
-- CSS
-- JavaScript
+| Category | Technologies |
+|---|---|
+| Programming Language | Python, JavaScript |
+| Backend | FastAPI, Uvicorn |
+| AI / LLM | Google Gemini API |
+| Embedding Model | Gemini Embedding |
+| RAG Framework | Custom RAG Pipeline |
+| Vector Database | Qdrant |
+| PDF Processing | pypdf |
+| Frontend | HTML, CSS, JavaScript |
+| Dependency Management | uv |
+| Version Control | Git, GitHub |
+| Deployment | Render |
 
-**Development Tools**
-- uv
-- Git
-- GitHub
-- Visual Studio Code
+## System Architecture
 
-## Project Architecture
+DocuMind follows a Retrieval-Augmented Generation (RAG) architecture.
 
-The application follows this workflow:
+### Document Ingestion Pipeline
 
-1. User uploads a PDF document.
+1. The user uploads a PDF document.
 2. Text is extracted from the PDF.
 3. Extracted text is divided into smaller chunks.
-4. Gemini generates vector embeddings for the chunks.
+4. Gemini generates vector embeddings for each chunk.
 5. Embeddings and document metadata are stored in Qdrant.
-6. User submits a question.
-7. The question is converted into a vector embedding.
-8. Qdrant retrieves relevant document chunks.
-9. Gemini reranks the retrieved chunks.
-10. Gemini generates an answer using the selected document context.
-11. The frontend displays the answer and its sources.
+
+### Question Answering Pipeline
+
+1. The user submits a question.
+2. The question is converted into a vector embedding.
+3. Qdrant performs semantic similarity search.
+4. Relevant document chunks are retrieved.
+5. Gemini reranks the retrieved chunks.
+6. The selected chunks are passed to Gemini for answer generation.
+7. The frontend displays the generated answer and its source references.
 
 ## Project Structure
 
@@ -94,7 +99,7 @@ DocuMind/
 └── README.md
 ```
 
-## Installation and Setup
+## Installation and Local Setup
 
 ### 1. Clone the repository
 
@@ -105,7 +110,9 @@ cd DocuMind
 
 ### 2. Install dependencies
 
-Install uv if it is not already installed, then run:
+Install [uv](https://docs.astral.sh/uv/) if it is not already installed.
+
+Then run:
 
 ```bash
 uv sync
@@ -113,63 +120,67 @@ uv sync
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root and add your Gemini API key:
+Create a `.env` file in the project root directory and add your Google Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Never share or commit your `.env` file.
+**Important:** Never commit your `.env` file or expose your API key publicly.
 
-### 4. Run the backend
+### 4. Start the application
+
+Run the FastAPI server:
 
 ```bash
 uv run uvicorn app.main:app --reload
 ```
 
-The backend will be available at:
+### 5. Access DocuMind
+
+Open the following URL in your browser:
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:8000/
 ```
 
-### 5. Access the API documentation
-
-Open the following URL:
+API documentation is available at:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-### 6. Run the frontend
-
-Open `frontend/index.html` using VS Code Live Server.
-
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Backend welcome endpoint |
+| GET | `/` | Serve the application homepage |
 | GET | `/health` | Check backend health |
 | POST | `/upload` | Upload and process a PDF |
-| POST | `/ask` | Ask a question about documents |
-| GET | `/documents` | List uploaded documents |
-| DELETE | `/documents/{file_hash}` | Delete an uploaded document |
+| POST | `/ask` | Ask questions about documents |
+| GET | `/documents` | Retrieve uploaded document list |
+| DELETE | `/documents/{file_hash}` | Delete a document |
 
-## How It Works
+## Deployment
 
-DocuMind uses Retrieval-Augmented Generation (RAG) to connect an AI language model with information retrieved from uploaded PDF documents.
+DocuMind is deployed on **Render**.
 
-Instead of relying only on the language model's pre-trained knowledge, the system retrieves relevant document passages and provides them as context for answer generation. This helps produce answers grounded in the uploaded content.
+- **Live Application:** https://documind-elg4.onrender.com/
+- **API Documentation:** https://documind-elg4.onrender.com/docs
+
+The deployed application provides access to the frontend and backend through the same hosted service.
 
 ## Future Improvements
 
-- Improve retrieval accuracy and answer evaluation.
-- Add support for more document formats.
-- Improve conversation history and user experience.
-- Add authentication and user-specific document storage.
-- Deploy the application to a cloud platform.
+- Improve retrieval accuracy and evaluate answer quality.
+- Add support for scanned PDFs using OCR.
+- Support additional document formats such as DOCX and TXT.
+- Introduce conversation history and multi-turn interactions.
+- Implement user authentication and user-specific document storage.
+- Improve document-level access control and scalability.
 
 ## Author
 
 Developed as an AI-powered document question-answering project using Python, FastAPI, Qdrant and Google Gemini.
+
+**Built with curiosity and a passion for AI engineering.**
