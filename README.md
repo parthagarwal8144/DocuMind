@@ -218,7 +218,7 @@ The frontend and backend are served through the same deployed application.
 
 ## Author
 
-**Parth Agarwal**
+**Parth Pawar**
 
 Integrated M.Sc. in Physics and Astronomy  
 National Institute of Technology, Rourkela
