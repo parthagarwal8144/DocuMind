@@ -2,6 +2,9 @@ import hashlib
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, UploadFile, File, HTTPException
 import os
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.services.ingestion import extract_text_from_pdf
 from app.services.chunking import chunk_text
@@ -47,10 +50,9 @@ class QuestionRequest(BaseModel):
 # Root endpoint
 @app.get("/")
 def home():
-    return {
-        "message": "Welcome to DocuMind!",
-        "status": "Application is running"
-    }
+    frontend_path = Path(__file__).resolve().parent.parent / "frontend"
+
+    return FileResponse(frontend_path / "index.html")
 
 
 # Health-check endpoint
@@ -287,3 +289,12 @@ def remove_document(file_hash: str):
             status_code=500,
             detail="Unable to delete document."
         )
+
+# Serve frontend static files
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+app.mount(
+    "/",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="frontend"
+)
