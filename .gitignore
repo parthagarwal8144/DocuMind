@@ -1,0 +1,30 @@
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Editor
+.vscode/
+
+# Generated files
+uploads/
+*.log
+# Qdrant local vector database
+qdrant_storage/
+# Local sample document
+sample.pdf

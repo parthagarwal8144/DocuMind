@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind | AI Document Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Docu<span>Mind</span></div>
+        <div class="status">
+            <span class="status-dot"></span>
+            AI Document Assistant
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="tag">AI-POWERED DOCUMENT INTELLIGENCE</div>
+            <h1>Understand your documents<br>
+                <span>with the power of AI.</span>
+            </h1>
+            <p>Upload a PDF, ask questions, and get intelligent answers
+                grounded in your documents.</p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="upload-card">
+                <h2>Upload your document</h2>
+                <p class="subtext">Select a PDF to start asking questions.</p>
+
+                <label for="pdfFile" class="upload-area">
+                    <div class="upload-icon">↑</div>
+                    <h3>Choose a PDF document</h3>
+                    <p>Click here to browse your files</p>
+                    <span>PDF files only</span>
+                </label>
+
+                <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+                <div id="fileName" class="file-name"></div>
+
+                <button id="uploadBtn" class="primary-btn">
+                    Upload Document
+                </button>
+
+                <p id="uploadStatus" class="status-message"></p>
+            </div>
+            <div class="documents-section">
+                <div class="documents-header">
+                    <h3>Uploaded Documents</h3>
+                    <button id="refreshDocumentsBtn" class="secondary-btn">
+                        Refresh
+                    </button>
+                </div>
+
+                <p id="documentsStatus" class="status-message"></p>
+
+                <div id="documentsList" class="documents-list">
+                    Loading documents...
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h2>Ask your document</h2>
+                <p class="subtext">Ask anything about your uploaded PDF.</p>
+                <label for="documentSelect">Select a document:</label>
+
+                <select id="documentSelect">
+                    <option value="">All uploaded documents</option>
+                </select>
+                <textarea id="questionInput" placeholder="For example: What are the main findings in this document?"
+                    rows="4"></textarea>
+
+                <button id="askBtn" class="primary-btn">
+                    Generate Answer
+                </button>
+
+                <p id="askStatus" class="status-message"></p>
+
+                <div id="answerSection" class="answer-section hidden">
+                    <h3>AI Answer</h3>
+                    <div id="answerText"></div>
+
+                    <h3>Sources</h3>
+                    <div id="sources"></div>
+
+                    <p id="responseTime" class="response-time"></p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            DocuMind — Built with Python, FastAPI, Qdrant and Gemini AI.
+        </footer>
+
+    </main>
+
+    <!-- Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Safe HTML sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <!-- MathJax configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ['$', '$'],
+                    ['\\(', '\\)']
+                ],
+                displayMath: [
+                    ['$$', '$$'],
+                    ['\\[', '\\]']
+                ]
+            }
+        };
+    </script>
+
+    <!-- MathJax library -->
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

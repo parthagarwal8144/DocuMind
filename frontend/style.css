@@ -1,0 +1,390 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #263047;
+    background: #10182b;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #818cf8;
+}
+
+.status {
+    color: #aab5ca;
+    font-size: 14px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.tag {
+    display: inline-block;
+    color: #a5b4fc;
+    background: #20294a;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #818cf8;
+}
+
+.hero p {
+    color: #aab5ca;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.upload-card,
+.question-card {
+    background: #151e32;
+    border: 1px solid #2a3650;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.upload-card h2,
+.question-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.subtext {
+    color: #9caac0;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.upload-area {
+    display: block;
+    text-align: center;
+    padding: 35px 15px;
+    border: 2px dashed #475578;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #111a2d;
+}
+
+.upload-area:hover {
+    border-color: #818cf8;
+}
+
+.upload-icon {
+    font-size: 32px;
+    color: #818cf8;
+    margin-bottom: 15px;
+}
+
+.upload-area h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    color: #aab5ca;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.upload-area span {
+    color: #818cf8;
+    font-size: 12px;
+}
+
+#pdfFile {
+    display: none;
+}
+
+.file-name {
+    color: #a5b4fc;
+    font-size: 13px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #4f46e5;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+textarea {
+    width: 100%;
+    padding: 15px;
+    background: #10182b;
+    color: white;
+    border: 1px solid #3a4763;
+    border-radius: 9px;
+    font-size: 14px;
+    resize: vertical;
+    font-family: inherit;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #818cf8;
+}
+
+.status-message {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #a5b4fc;
+}
+
+.answer-section {
+    margin-top: 25px;
+    border-top: 1px solid #34415c;
+    padding-top: 20px;
+}
+
+.answer-section h3 {
+    font-size: 16px;
+    margin: 15px 0 12px;
+}
+
+#answerText {
+    color: #d6deed;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#sources {
+    color: #a5b4fc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.response-time {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #8390a8;
+    font-size: 12px;
+    margin-top: 55px;
+}
+
+@media (max-width: 750px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .container {
+        padding: 40px 18px;
+    }
+}
+#answerText h1,
+#answerText h2,
+#answerText h3 {
+    margin: 18px 0 10px;
+    color: #a5b4fc;
+}
+
+#answerText p {
+    margin-bottom: 12px;
+}
+
+#answerText ul,
+#answerText ol {
+    margin: 12px 0 12px 25px;
+}
+
+#answerText code {
+    background: #263047;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+#answerText pre {
+    background: #10182b;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.source-card {
+    background: #10182b;
+    border: 1px solid #34415c;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+}
+
+.source-card h4 {
+    color: #a5b4fc;
+    margin-bottom: 8px;
+}
+
+.source-card p {
+    color: #aab5ca;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+/* Document Management */
+
+.documents-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+}
+
+.documents-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.documents-header h3 {
+    margin: 0;
+}
+
+.documents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.document-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #111b30;
+}
+
+.document-details {
+    min-width: 0;
+}
+
+.document-details h4 {
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.document-details p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.secondary-btn,
+.delete-btn {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.secondary-btn {
+    background: #334155;
+    color: white;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    flex-shrink: 0;
+}
+
+.secondary-btn:hover,
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+.delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
