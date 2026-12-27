@@ -1,11 +1,9 @@
+
 [project]
 name = "documind"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI-powered PDF question-answering application using RAG"
 readme = "README.md"
-authors = [
-    { name = "parthagarwal8144", email = "agarwalparth530@gmail.com" }
-]
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.168.5",
@@ -17,11 +15,5 @@ dependencies = [
     "uvicorn[standard]>=0.58.0",
 ]
 
-[project.scripts]
-documind = "documind:main"
-
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
 [tool.uv]
 package = false
