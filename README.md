@@ -27,6 +27,30 @@ Built using **Retrieval-Augmented Generation (RAG)**, Google Gemini, and Qdrant,
 - **Duplicate Detection:** Prevent identical PDF files from being uploaded more than once.
 - **Mathematical Rendering:** Display formatted mathematical expressions in AI-generated answers.
 
+
+## Application Screenshots
+
+### Main Interface
+
+![DocuMind Main Interface](screenshots/Main_Interface.png)
+
+![DocuMind Main Interface - Document Upload](screenshots/Main_Interface1.png)
+
+### AI-Generated Answers
+
+![AI Generated Answer 1](screenshots/AI_Generated_Answer1.png)
+
+![AI Generated Answer 2](screenshots/AI_Generated_Answer2.png)
+
+![AI Generated Answer 3](screenshots/AI_Generated_Answer3.png)
+
+### Source References
+
+![Source Reference 1](screenshots/source_reference1.png)
+
+![Source Reference 2](screenshots/source_reference2.png)
+
+
 ## Technology Stack
 
 | Category | Technologies |
