@@ -76,14 +76,17 @@ def upload_pdf(file: UploadFile = File(...)):
     try:
         print(f"Processing PDF: {file.filename}")
 
-        # Step 1: Calculate the SHA-256 hash of the PDF
+       # Step 1: Calculate the SHA-256 hash of the PDF
         file_bytes = file.file.read()
 
         file_hash = hashlib.sha256(file_bytes).hexdigest()
 
         file.file.seek(0)
 
-        # Step 2: Check whether the PDF already exists
+        # Step 2: Ensure the Qdrant collection exists
+        create_collection()
+
+        # Step 3: Check whether the PDF already exists
         if document_exists(file_hash):
             raise HTTPException(
                 status_code=409,
@@ -116,8 +119,6 @@ def upload_pdf(file: UploadFile = File(...)):
                 "The number of embeddings does not match the number of chunks."
             )
 
-        # Step 4: Create Qdrant collection if needed
-        create_collection()
 
         # Step 5: Store chunks and embeddings in Qdrant
         stored_ids = store_embeddings(
